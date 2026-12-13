@@ -352,9 +352,7 @@ table td {
 }
 @media (prefers-reduced-motion: reduce) {
     nav.menu-open .links,
-    .links {
-        transition: none;
-    }
+    .links,
     .bars::before,
     .bars::after {
         transition: none;
