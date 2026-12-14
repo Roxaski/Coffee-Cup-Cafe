@@ -165,8 +165,6 @@ window.addEventListener('keydown', (e) => {
             if(!e.repeat) {
                 imgBounce(15);
             };
-
-            // returns so that the current image stays within the range of images inside the gallery
             return;
         };
 
@@ -185,8 +183,6 @@ window.addEventListener('keydown', (e) => {
             if(!e.repeat) {
                 imgBounce(-15);
             };
-
-            // returns so that the current image stays within the range of images inside the gallery
             return;
         };
 
