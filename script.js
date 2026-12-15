@@ -1,8 +1,15 @@
 const nav = document.querySelector('nav');
 const logo = document.querySelector('.logo a');
-const links = document.querySelector('.links');
 const menu = document.querySelector('.hamburger-menu');
 const main = document.querySelector('main');
+const windowResize = window.matchMedia('(max-width: 1175px), (hover: none) and (pointer: coarse)');
+
+// checks if the window resizes to stop inert from blocking clicks on the page
+windowResize.addEventListener('change', () => {
+    if(nav.classList.contains('menu-open') && !windowResize.matches) {
+        toggleHamburgerMenu();
+    };
+});
 
 menu.addEventListener('click', toggleHamburgerMenu);
 
@@ -18,11 +25,7 @@ function toggleHamburgerMenu() {
     main.inert = menuOpen;
     logo.inert = menuOpen;
 
-    /*
-        adds or removes the event listener depending on whether the hamburger is open or not,
-        and sets the aria-expanded accordingly for screen reader users
-    */
-
+    // checks if menu is open or closed, sets the aria-expanded attribute accordingly and checks if the esc key was pressed
     if (menuOpen) {
         document.addEventListener('keydown', escapeKeyPress);
         menu.setAttribute('aria-expanded', 'true');
