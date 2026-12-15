@@ -185,9 +185,6 @@ nav.menu-open .hamburger-menu .bars::after {
     -webkit-tap-highlight-color: transparent;
     transition: background-color ease-in-out 250ms;
 }
-.btn:hover {
-    background-color: var(--clr-blk);
-}
 .img-container {
     position: absolute;
     bottom: 0;
@@ -201,7 +198,12 @@ nav.menu-open .hamburger-menu .bars::after {
     height: auto;
     opacity: .75;
 }
-@media screen and (max-width: 1175px) {
+@media (hover : hover) {
+    .btn:hover {
+        background-color: var(--clr-blk);
+    }
+}
+@media screen and (max-width: 1175px), (hover: none) and (pointer: coarse) {
     body {
         overflow: hidden;
     }
@@ -237,9 +239,6 @@ nav.menu-open .hamburger-menu .bars::after {
     .hamburger-menu {
         display: flex;
     }
-    .btn:hover {
-        background-color: transparent;
-    }
     .img-container {
         width: 100vw;
     }
@@ -274,6 +273,11 @@ nav.menu-open .hamburger-menu .bars::after {
         width: 55vw;
     }
 }
+@media (hover: hover) and (prefers-color-scheme: dark) {
+    .btn:hover {
+        background-color: var(--clr-darkBrown);
+    }
+}
 @media screen and (prefers-color-scheme: dark) {
     body {
         color: var(--clr-offWhite);
@@ -297,9 +301,6 @@ nav.menu-open .hamburger-menu .bars::after {
         color: var(--clr-offWhite);
         background: var(--clr-lightGrey);
         box-shadow: none;
-    }
-    .btn:hover {
-        background: var(--clr-darkBrown);
     }
     .img-container img {
         color: var(--clr-blk);
